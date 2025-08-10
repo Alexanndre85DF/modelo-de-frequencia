@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Frequência - SRE Gurupi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Equipe de Currículo SRE Gurupi</h1>
+        <h2>Reunião Online sobre Avaliação SAETO Diagnóstica/2025</h2>
+        <h3>Dia 12/02/2025 (quarta-feira), às 9h</h3>
+        <h4>Público Alvo: Diretores</h4>
+
+        <form id="presenceForm" 
+              name="frequencia" 
+              method="POST" 
+              data-netlify="true">
+            <input type="hidden" name="form-name" value="frequencia">
+            <div class="form-group">
+                <input type="text" id="nome" name="nome" placeholder="Nome do(a) diretor(a)" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="municipio" name="municipio" placeholder="Município" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="escola" name="escola" placeholder="Unidade Escolar" required>
+            </div>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('presenceForm');
+            
+            fetch('/', {
+                method: 'POST',
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(new FormData(form)).toString()
+            })
+            .then(() => {
+                alert('Obrigado pela sua participação!');
+                form.reset();
+            })
+            .catch((error) => alert('Erro ao enviar: ' + error));
+        }
+    </script>
+</body>
+</html> 
